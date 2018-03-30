@@ -1,0 +1,51 @@
+# TAKE HOME ASSESSMENT 2018
+####################################
+Information <- read.csv("group_50.csv")
+sink("useful statistics.txt")
+
+##Replacing "-1" by NA
+Information$Ave[Information$Ave==-1] <- NA
+Information$Year[Information$Year==-1] <- NA
+Information$Month[Information$Month==-1] <- NA
+Information$Site_No[Information$Site_No==-1] <- NA
+Information$No_Readings[Information$No_Readings==-1] <- NA
+
+##Split Information into two data objects by waether station
+Eelde <- Information[Information$Site_No==7,]
+Beek <- Information[Information$Site_No==13,]
+
+#######################################
+#Task 1: Describe data 
+##
+##observation about Beek##################
+str(Beek)
+summary(Beek)
+complete_Beek <- Beek[complete.cases(Beek$Ave),] ##for convienience, we remove rows with missing wind speed values
+#max and min wind speed
+boxplot(complete_Beek$Ave,main="average wind speed in Beek from 1950 to 2003",horizontal = TRUE)
+max_Beek <- complete_Beek[complete_Beek$Ave==max(complete_Beek$Ave),]
+min_Beek <- complete_Beek[complete_Beek$Ave==min(complete_Beek$Ave),]
+#most frequent wind speed
+hist(Beek$Ave,main ="frequency of average wind speed in Beek from 1950 to 2003",cex.main = 1,xlab = "monthly average wind speed")
+plot(Beek[Beek$Year==1950,][,c(2,5)],col="green",type="l",ylim = c(min_Beek$Ave,max_Beek$Ave),main="The monthly average wind speed in Beek from 1950 to 2003",cex.main=0.9)
+for (i in 1951:2003 ){
+    lines(Beek[Beek$Year==i,]$Month,Beek[Beek$Year==i,]$Ave,col="blue")
+}
+##observation about Eelde###################
+str(Eelde)
+summary(Eedle)
+complete_Eelde <- Eelde[complete.cases(Eelde$Ave),] ##for convienience, we remove rows with missing wind speed values
+#max and min wind speed
+boxplot(complete_Eelde$Ave,main="average wind speed in Eelde from 1950 to 2003",horizontal = TRUE)
+max_Eelde <- complete_Eelde[complete_Eelde$Ave==max(complete_Eelde$Ave),]
+min_Eelde <- complete_Eelde[complete_Eelde$Ave==min(complete_Eelde$Ave),]
+#most frequent wind speed
+hist(Eelde$Ave,main ="frequency of average wind speed in Eelde from 1950 to 2003",cex.main = 1,xlab = "monthly average wind speed")
+plot(Eelde[Eelde$Year==1950,][,c(2,5)],col="red",type="l",ylim = c(min_Eelde$Ave,max_Eelde$Ave),main="The monthly average wind speed in Eelde from 1950 to 2003",cex.main=0.9)
+for (i in 1951:2003 ){
+    lines(Eelde[Eelde$Year==i,]$Month,Eelde[Eelde$Year==i,]$Ave,col="red")
+}
+
+##compare Beek and Eedlde
+combineData <- data.frame(Beek$Ave,Eelde$Ave)
+boxplot(combineData)
